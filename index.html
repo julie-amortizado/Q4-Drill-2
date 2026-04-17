@@ -10,30 +10,71 @@
 <style>
     body{
         font-family: Poppins;
-        background-color: antiquewhite;
+        background-color: rgb(102, 112, 118);
+        margin: 0;
+        padding: 0;
     }
 
-    #con{
+    div{
+        background-color: white;
+        width: 200px;
+        padding: 30px;
+        margin: auto;
+        height: auto;
+        border-radius: 10px;
+        margin-top: 200px;
+    }
 
+    input{
+        width: 250px;
     }
 
 </style>
 <body>
-    <div id="con" class="container">
+    <div id="" class="container">
         <h1>Heat Index Checker</h1>
         <p>Input the temperature(°C) and humidity(%), then click Check to see the heat index and its status.</p>
 
         <label for="temp">Degree in °C</label>
-        <input type="number" id="temperature" placeholder="Input degree value">
+        <br>
+        <input type="number" id="temp" placeholder="Input degree value">
+        <br>
         <br>
         <label for="humidity">Humidity in %</label>
+        <br>
         <input type="number" id="humi" placeholder="Input percentage value">
-
-        <button class="btn" onclick="index"></button>
+        <br><br><br>
+        <button class="btn btn-info" onclick="index">Check</button>
 
         <script>
             function index(){
                 var temp=parseFloat(document.getElementbyId("").value)
+                var humi=parseFloat(document.getElementbyId("").value)
+
+                var heatindex = temp + (0.33 * humi) - 4;
+                var message = "";
+
+                switch(true){
+                    case(temp <= 27):
+                    message = "Comfortable/Cool."
+                    break;
+                    
+                    case(temp <= 32):
+                    message = "Warm."
+                    break;
+
+                    case(temp <= 37):
+                    message = "Hot."
+                    break;
+
+                    case(temp <= 41):
+                    message = "Very Hot/Caution."
+                    break;
+
+                    default: 
+                        message = "Could not be determined."
+                }
+                alert(heatindex + "\n" message)
 
             }
         </script>
